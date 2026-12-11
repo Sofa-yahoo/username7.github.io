@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Ветеринара нет — мультимедиа проект</title>
+  <!-- Font Awesome (free) for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f9f7f2;
+      color: #1e1e1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* containers */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* HEADER / NAV */
+    .header {
+      background-color: #1e3a2e;
+      color: #f1efe7;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: #e9b741;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      transition: color 0.2s;
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: #e9b741;
+      border-bottom-color: #e9b741;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-block;
+      background-color: #e9b741;
+      color: #1e3a2e;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: #d4a32e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #e9b741;
+      color: #e9b741;
+    }
+
+    .btn-outline:hover {
+      background: #e9b741;
+      color: #1e3a2e;
+    }
+
+    .btn-small {
+      padding: 8px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* sections */
+    section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      background-color: #e9b741;
+      margin-top: 12px;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1e3a2e 0%, #2a5a42 100%);
+      color: #f1efe7;
+      padding: 60px 0 80px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 8vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: #e9b741;
+      display: inline-block;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      max-width: 650px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 40px 0 20px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #e9b741;
+    }
+
+    /* problem cards */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin: 30px 0;
+    }
+
+    .problem-card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s;
+      border: 1px solid #eae7e0;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .problem-card i {
+      font-size: 2rem;
+      color: #e9b741;
+      margin-bottom: 16px;
+    }
+
+    .problem-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .problem-card p {
+      color: #444;
+      font-size: 0.95rem;
+    }
+
+    /* quote / citation */
+    .citation {
+      background: #f0ede6;
+      border-left: 6px solid #e9b741;
+      padding: 30px;
+      border-radius: 20px;
+      margin: 40px 0;
+    }
+
+    .citation p {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .citation footer {
+      font-weight: 600;
+      color: #1e3a2e;
+    }
+
+    /* audience table / cards */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .audience-card {
+      background: white;
+      padding: 22px 18px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eae7e0;
+    }
+
+    .audience-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #1e3a2e;
+    }
+
+    .audience-card p {
+      font-size: 0.9rem;
+      color: #4a4a4a;
+    }
+
+    /* interactive map placeholder */
+    .map-placeholder {
+      background: #d9e3dc;
+      border-radius: 30px;
+      padding: 40px 20px;
+      text-align: center;
+      margin: 30px 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px dashed #6f8f7c;
+    }
+
+    .map-placeholder i {
+      font-size: 3.5rem;
+      color: #1e3a2e;
+      opacity: 0.5;
+      margin-bottom: 16px;
+    }
+
+    .map-placeholder p {
+      font-weight: 500;
+      color: #1e3a2e;
+    }
+
+    .filter-badge {
+      display: inline-block;
+      background: white;
+      padding: 6px 14px;
+      border-radius: 40px;
+      margin: 4px;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      border: 1px solid #ccc;
+    }
+
+    .filter-badge.active {
+      background: #1e3a2e;
+      color: white;
+      border-color: #1e3a2e;
+    }
+
+    /* multimedia grid */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .media-item {
+      background: white;
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+      border: 1px solid #eae7e0;
+      transition: all 0.2s;
+    }
+
+    .media-item i {
+      font-size: 2rem;
+      color: #e9b741;
+      margin-bottom: 12px;
+    }
+
+    .media-item h4 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .media-item p {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    /* story form */
+    .story-form {
+      background: white;
+      border-radius: 30px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      max-width: 700px;
+      margin: 40px auto;
+      border: 1px solid #eae7e0;
+    }
+
+    .story-form h3 {
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+    }
+
+    .story-form input,
+    .story-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 40px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #f9f7f2;
+      transition: border 0.2s;
+    }
+
+    .story-form textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .story-form input:focus,
+    .story-form textarea:focus {
+      outline: none;
+      border-color: #e9b741;
+    }
+
+    /* footer */
+    .footer {
+      background: #1e3a2e;
+      color: #ccc;
+      padding: 40px 0;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .footer a {
+      color: #e9b741;
+    }
+
+    /* mobile */
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 16px;
+        font-size: 0.9rem;
+      }
+
+      .hero-stats {
+        gap: 24px;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .btn {
+        padding: 10px 18px;
+      }
+
+      section {
+        padding: 40px 0;
+      }
+
+      .citation {
+        padding: 20px;
+      }
+    }
+
+    /* small animation */
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* scrollytelling teaser */
+    .scrolly-teaser {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 30px;
+      margin: 20px 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+      border: 1px solid #eae7e0;
+    }
+
+    .scrolly-teaser i {
+      font-size: 2.5rem;
+      color: #e9b741;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">ветеринара <span>нет</span></div>
+      <nav class="nav-links">
+        <a href="#problem">Проблема</a>
+        <a href="#audience">Аудитория</a>
+        <a href="#map">Карта дефицита</a>
+        <a href="#multimedia">Мультимедиа</a>
+        <a href="#story">Истории</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Ветеринара <span>нет</span><br>мультимедиа о помощи животным</h1>
+        <p>В сельских районах России не хватает ветеринаров. Животные остаются без помощи, хозяйства несут убытки, а люди ждут врача днями.</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">≈ 30%</span>
+            <span>населённых пунктов без ветпомощи*</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">50+</span>
+            <span>км до ближайшего врача (в среднем)**</span>
+          </div>
+        </div>
+        <a href="#problem" class="btn" style="margin-top: 20px;">Узнать больше</a>
+      </div>
+    </section>
+
+    <!-- PROBLEM -->
+    <section id="problem" class="container">
+      <h2 class="section-title">Проблема</h2>
+      <div class="problems-grid">
+        <div class="problem-card">
+          <i class="fas fa-user-md"></i>
+          <h3>Нет врачей</h3>
+          <p>Животные лечатся «по совету соседа» — самолечение, неверные дозировки, потерянные дни.</p>
+        </div>
+        <div class="problem-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Убытки хозяйств</h3>
+          <p>Падёж скота, потеря доходов семьи, для которой корова — источник пропитания.</p>
+        </div>
+        <div class="problem-card">
+          <i class="fas fa-biohazard"></i>
+          <h3>Риск болезней</h3>
+          <p>Нет вакцинации и контроля — опасность для людей и всего стада.</p>
+        </div>
+        <div class="problem-card">
+          <i class="fas fa-road"></i>
+          <h3>Дорога и ожидание</h3>
+          <p>Люди ждут врача днями, платят за дорогие выезды или везут животное за десятки километров.</p>
+        </div>
+      </div>
+
+      <div class="citation">
+        <p>«Выпускники ветеринарных факультетов часто остаются в городах и лечат домашних животных, а в населённых пунктах ощущается острая нехватка специалистов»</p>
+        <footer>— Александр Двойных, глава аграрного комитета Совета Федерации, декабрь 2024</footer>
+      </div>
+    </section>
+
+    <!-- AUDIENCE -->
+    <section id="audience" class="container">
+      <h2 class="section-title">Аудитория проекта</h2>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <h4>Жители сёл</h4>
+          <p>Узнать, куда обращаться и что делать до приезда врача.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Ветеринары и студенты</h4>
+          <p>Увидеть реальные условия работы на селе, найти поддержку.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Горожане и владельцы питомцев</h4>
+          <p>Понять масштаб проблемы за пределами города и включиться.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Волонтёры и зоозащитники</h4>
+          <p>Информация о том, где нужна помощь.</p>
+        </div>
+        <div class="audience-card">
+          <h4>Власть и СМИ</h4>
+          <p>Проблему невозможно проигнорировать.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP + CONTENT -->
+    <section id="map" class="container">
+      <h2 class="section-title">Карта дефицита</h2>
+      <div class="map-placeholder">
+        <i class="fas fa-map-marked-alt"></i>
+        <p>Интерактивная карта: где есть ветеринар, где нет</p>
+        <div style="margin-top: 16px;">
+          <span class="filter-badge active">Все районы</span>
+          <span class="filter-badge">Крупный рогатый скот</span>
+          <span class="filter-badge">Мелкий скот</span>
+          <span class="filter-badge">Птица</span>
+          <span class="filter-badge">До 50 км</span>
+        </div>
+        <p style="margin-top: 20px; font-size: 0.9rem; opacity: 0.7;">(демонстрация интерфейса — карта будет доступна в полной версии)</p>
+      </div>
+
+      <!-- multimedia grid -->
+      <h2 class="section-title" style="margin-top: 60px;">Мультимедиа</h2>
+      <div class="media-grid" id="multimedia">
+        <div class="media-item">
+          <i class="fas fa-video"></i>
+          <h4>Видеоистории</h4>
+          <p>Сельский ветеринар, хозяйка с коровой, фермер</p>
+        </div>
+        <div class="media-item">
+          <i class="fas fa-podcast"></i>
+          <h4>Подкаст</h4>
+          <p>Голоса людей, звуки хлева, звонок «скорая не едет»</p>
+        </div>
+        <div class="media-item">
+          <i class="fas fa-scroll"></i>
+          <h4>Лонгрид (scrollytelling)</h4>
+          <p>Текст, фото, анимация и данные в одном материале</p>
+        </div>
+        <div class="media-item">
+          <i class="fas fa-chart-pie"></i>
+          <h4>Инфографика</h4>
+          <p>Актуальные данные и прогресс влияния (было-стало)</p>
+        </div>
+        <div class="media-item">
+          <i class="fas fa-mobile-alt"></i>
+          <h4>Вертикальные видео</h4>
+          <p>Короткие ролики для соцсетей</p>
+        </div>
+        <div class="media-item">
+          <i class="fas fa-question-circle"></i>
+          <h4>Интерактивный тест</h4>
+          <p>Проверьте, что вы знаете о проблеме</p>
+        </div>
+      </div>
+
+      <!-- scrolly teaser -->
+      <div class="scrolly-teaser">
+        <i class="fas fa-arrow-down"></i>
+        <div>
+          <h4 style="margin-bottom: 4px;">Лонгрид «Один день без ветеринара»</h4>
+          <p style="color: #555;">Прокрутите, чтобы увидеть историю села, где нет врача</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY FORM -->
+    <section id="story" class="container">
+      <h2 class="section-title">Расскажи свою историю</h2>
+      <div class="story-form">
+        <h3>Поделитесь опытом — это важно</h3>
+        <p style="margin-bottom: 20px; color: #555;">Мы опубликуем анонимно или от вашего имени (по желанию)</p>
+        <form id="feedbackForm">
+          <input type="text" placeholder="Ваше имя (необязательно)" id="nameInput">
+          <input type="email" placeholder="Email для связи (необязательно)" id="emailInput">
+          <textarea placeholder="Ваша история: что случилось, как долго ждали врача, что помогло..." id="storyInput" required></textarea>
+          <button type="submit" class="btn">Отправить историю</button>
+        </form>
+        <p id="formMessage" style="margin-top: 16px; font-weight: 500; color: #1e3a2e;"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>Проект «Ветеринара нет» — мультимедиа о проблемах ветеринарной помощи в сельской местности</p>
+      <p style="margin-top: 12px;">© 2025 · <a href="#">О проекте</a> · <a href="#">Партнёры</a> · <a href="#">Контакты</a></p>
+      <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.7;">* Данные основаны на открытых источниках и требуют уточнения в вашем регионе.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    (function() {
+      // Interactive filter badges (visual only)
+      const filters = document.querySelectorAll('.filter-badge');
+      filters.forEach(badge => {
+        badge.addEventListener('click', function() {
+          // remove active from all
+          filters.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+
+      // Form submit (prevent default and show message)
+      const form = document.getElementById('feedbackForm');
+      const formMessage = document.getElementById('formMessage');
+
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const story = document.getElementById('storyInput').value.trim();
+          if (story.length < 10) {
+            formMessage.textContent = 'Пожалуйста, напишите историю подробнее (минимум 10 символов).';
+            formMessage.style.color = '#b33';
+            return;
+          }
+          // simulate success
+          formMessage.textContent = 'Спасибо! Ваша история отправлена. Мы свяжемся с вами, если потребуется уточнение.';
+          formMessage.style.color = '#1e3a2e';
+          form.reset();
+          // clear message after 5 sec
+          setTimeout(() => {
+            formMessage.textContent = '';
+          }, 5000);
+        });
+      }
+
+      // smooth anchor scrolling is handled by CSS scroll-behavior, but add offset for sticky header
+      // just for better UX
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId.startsWith('#') && targetId.length > 1) {
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              e.preventDefault();
+              const headerHeight = document.querySelector('.header').offsetHeight;
+              const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+              });
+            }
+          }
+        });
+      });
+
+      // Add a small "pulse" effect to stat numbers? Not needed but fun
+      // just leave as is
+    })();
+  </script>
+</body>
+</html>
